@@ -93,7 +93,7 @@ export DSH_HIBOARD_AUTH_CODE='你的授权码'
 ## 开发
 
 ```bash
-node --test test/
+node --test test/core.test.mjs
 ```
 
 ## 许可

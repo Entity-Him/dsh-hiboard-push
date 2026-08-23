@@ -96,7 +96,7 @@ authCode and network path end to end.
 ## Development
 
 ```bash
-node --test test/
+node --test test/core.test.mjs
 ```
 
 ## License

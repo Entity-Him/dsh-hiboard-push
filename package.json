@@ -48,5 +48,8 @@
     "notify",
     "push",
     "notification"
-  ]
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  }
 }

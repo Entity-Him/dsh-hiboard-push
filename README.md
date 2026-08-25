@@ -17,37 +17,58 @@ built-in `fetch`).
 dsh plugin --profile web add github:Entity-Him/dsh-hiboard-push
 ```
 
-## Get the authCode
+## Linking tutorial (负一屏)
 
-1. On the phone: open 负一屏 (assistant-today).
+Three steps to connect dsh to your phone negative-one-screen feed:
+
+### 1. Get the authCode on your phone
+
+1. Open 负一屏 (assistant-today) on the phone.
 2. 我的 → 动态管理 → 关联账号 → **Claw 智能体** → get the authorization code.
-3. Configure it (see below).
+3. You get a code (e.g. `uhIzvTvjwnAD`). **Do not share it.**
 
-## Configure the authCode
-
-The authCode is resolved at push time from, in order:
-
-1. **Environment variable `DSH_HIBOARD_AUTH_CODE` (recommended)** — keep the
-   code out of the settings UI; use the terminal command:
+### 2. Install the plugin
 
 ```bash
-dsh-hiboard-auth your-auth-code     # writes ~/.dsh/hiboard-auth.env (chmod 600)
+dsh plugin --profile web add github:Entity-Him/dsh-hiboard-push
+```
+
+### 3. Configure the authCode from a terminal (recommended)
+
+The code is stored in `~/.dsh/hiboard-auth.env` (mode 600, hidden from the
+settings panel); the dsh supervisor sources it on every launch:
+
+```bash
+dsh-hiboard-auth your-auth-code     # write the authCode
 dsh-hiboard-auth                    # check whether configured (value hidden)
 dsh-hiboard-auth -d                 # clear it
 ```
 
-   The supervisor sources that file on every dsh launch; restart dsh after
-   changing it. The field is schema-marked `role("secret")` so even if set via
-   the settings section it is redacted on the wire and rendered write-only.
-2. **The `hiboard-push` settings section** — the dsh Settings panel
-   (registered namespace, shown automatically once the plugin is mounted),
-   backed by `settings.yaml` (write-only input; value never sent to the client).
-3. **Plugin entry config** — `config.authCode` in the `hiboard-push` row of
-   the profile `agent.cordis.yml`.
+Restart dsh to apply. Alternatives: the `hiboard-push` settings section
+(password-style input, field marked `role(secret)` so it is redacted on the
+wire) or the environment variable:
 
 ```bash
 export DSH_HIBOARD_AUTH_CODE=your-auth-code
 ```
+
+### Verify
+
+In the dsh chat ask the agent to:
+
+- Dry-run first: `call hiboard_push with dry_run` (validates, does not send).
+- Then a real connection test: `call hiboard_verify` — the phone receives a
+  "dsh 连接测试" card.
+
+Once the card arrives, the link is live; the agent will call `hiboard_push`
+automatically when tasks finish.
+
+### Troubleshooting
+
+- `0000900034` invalid authCode: re-fetch from 负一屏 → 我的 → 动态管理 →
+  关联账号 → Claw 智能体, then `dsh-hiboard-auth new-code` and restart dsh.
+- The authCode is a personal credential: whoever holds it can push cards to
+  your feed — never paste it into group chats or commit it to a repo.
 ## Usage
 
 The plugin registers two tools:

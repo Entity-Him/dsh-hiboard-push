@@ -16,26 +16,54 @@ authCode 直接可用。
 dsh plugin --profile web add github:Entity-Him/dsh-hiboard-push
 ```
 
-## 获取授权码（authCode）
+## 链接教程（负一屏）
+
+把 dsh 接到你手机的负一屏，三步：
+
+### 1. 手机端获取授权码
 
 1. 手机打开负一屏（智慧助手·今天）。
 2. 我的 → 动态管理 → 关联账号 → **Claw 智能体** → 获取授权码。
-3. 按下方方式配置。
+3. 得到一串授权码（形如 `uhIzvTvjwnAD`），**不要外传**。
 
-## 配置授权码
-
-推送时按下述顺序解析 authCode：
-
-1. **`hiboard-push` 设置分区** —— dsh 设置面板会自动出现该分区（由
-   `settings.yaml` 持久化）。
-2. **插件条目配置** —— 在 profile 的 `agent.cordis.yml` 中
-   `hiboard-push` 条目的 `config.authCode`。
-3. **环境变量**：
+### 2. 安装插件
 
 ```bash
-export DSH_HIBOARD_AUTH_CODE='你的授权码'
+dsh plugin --profile web add github:Entity-Him/dsh-hiboard-push
 ```
 
+### 3. 终端配置授权码（推荐）
+
+用终端命令写入授权码，配置存放在 `~/.dsh/hiboard-auth.env`（权限 600，
+不在设置面板显示），dsh 由 supervisor 拉起时自动注入环境变量：
+
+```bash
+dsh-hiboard-auth 你的授权码      # 写入授权码
+dsh-hiboard-auth                 # 查看是否已配置（不显示值）
+dsh-hiboard-auth -d              # 清除授权码
+```
+
+改完重启 dsh 生效。也可以走设置面板（`hiboard-push` 分区，密码框写入，
+字段已标 `role(secret)` 脱敏）或环境变量：
+
+```bash
+export DSH_HIBOARD_AUTH_CODE=你的授权码
+```
+
+### 验证
+
+在 dsh 对话里说：
+
+- 先干跑：`调 hiboard_push 做一个 dry-run 测试`（不真发）。
+- 再真发：`调 hiboard_verify`，手机会收到一张「dsh 连接测试」卡片。
+
+手机收到卡片即链接成功。之后任务完成时智能体会自动调 `hiboard_push` 推送。
+
+### 常见问题
+
+- `0000900034` 授权码无效：去手机 负一屏 → 我的 → 动态管理 → 关联账号 →
+  Claw 智能体 重新获取，再用 `dsh-hiboard-auth 新码` 更新后重启 dsh。
+- 授权码是个人凭证：谁拿到就能往你的负一屏推卡片，别发群里、别提交到仓库。
 ## 使用
 
 插件注册两个工具：

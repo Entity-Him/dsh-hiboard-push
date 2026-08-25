@@ -1,6 +1,6 @@
 {
   "name": "dsh-hiboard-push",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Huawei HarmonyOS assistant-today (负一屏) task-completion push for DeepSeek Harness: a hiboard_push tool that posts Markdown task results to the Today card feed, wire-compatible with the OpenClaw today-task skill (same endpoint, payload contract and card types), with authCode managed from the dsh settings panel.",
   "author": "Entity-Him",
   "license": "MIT",

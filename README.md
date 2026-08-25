@@ -27,17 +27,27 @@ dsh plugin --profile web add github:Entity-Him/dsh-hiboard-push
 
 The authCode is resolved at push time from, in order:
 
-1. **The `hiboard-push` settings section** — the dsh Settings panel
-   (registered namespace, shown automatically once the plugin is mounted),
-   backed by `settings.yaml`.
-2. **Plugin entry config** — `config.authCode` in the `hiboard-push` row of
-   the profile's `agent.cordis.yml`.
-3. **Environment variable**:
+1. **Environment variable `DSH_HIBOARD_AUTH_CODE` (recommended)** — keep the
+   code out of the settings UI; use the terminal command:
 
 ```bash
-export DSH_HIBOARD_AUTH_CODE='your-auth-code'
+dsh-hiboard-auth your-auth-code     # writes ~/.dsh/hiboard-auth.env (chmod 600)
+dsh-hiboard-auth                    # check whether configured (value hidden)
+dsh-hiboard-auth -d                 # clear it
 ```
 
+   The supervisor sources that file on every dsh launch; restart dsh after
+   changing it. The field is schema-marked `role("secret")` so even if set via
+   the settings section it is redacted on the wire and rendered write-only.
+2. **The `hiboard-push` settings section** — the dsh Settings panel
+   (registered namespace, shown automatically once the plugin is mounted),
+   backed by `settings.yaml` (write-only input; value never sent to the client).
+3. **Plugin entry config** — `config.authCode` in the `hiboard-push` row of
+   the profile `agent.cordis.yml`.
+
+```bash
+export DSH_HIBOARD_AUTH_CODE=your-auth-code
+```
 ## Usage
 
 The plugin registers two tools:
